@@ -7,7 +7,7 @@
  */
 const argv = require('minimist')(process.argv.slice(2));
 const path = require('node:path');
-const Twoday = require('@neonwilderness/twoday');
+const { Twoday } = require('@neonwilderness/twoday');
 require('node:process').loadEnvFile();
 
 /**
@@ -37,7 +37,7 @@ const uploadFiles = [
 (async () => {
   try {
     const platform = argv.platform.toLowerCase();
-    const td = new Twoday.Twoday(platform, { delay: 300 });
+    const td = new Twoday(platform, { delay: 300 });
     await td.login();
     for (const file of uploadFiles) {
       const fileID = await td.updateFile('cdn', {
